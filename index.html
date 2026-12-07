@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2028 수능 자료 아카이브</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* VOICE everyday study reference: calm, dense, exact
+   IDEA a bookstore's 수험서 서가 index; every item is a card with a coloured subject spine like a book's 책등
+   PICTURE the exam year strip (2026.12 to 2027.11) with 학평·모평·수능 marks and today's position, above the shelf itself
+   COLOUR always white ground, ink #14171f; spines 국어 #c8102e, 수학 #0b4f8a, 영어 #1d7a46, 통합사회 #d4691a, 통합과학 #6a3fa3
+   TYPE Hahmlet 700 for titles and group names, Noto Sans KR 400/500 for body text; books grouped by author on one shelf block each
+   LAYOUT title and count line, year strip full width, sticky section tabs, search and subject chips, card grid; phone stacks to one column */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;--bg:#ffffff;--ink:#14171f;--soft:#555b68;--line:#e3e5ea;--card:#ffffff;--wash:#f3f4f6;--k:#c8102e;--m:#0b4f8a;--e:#1d7a46;--s:#d4691a;--c:#6a3fa3;--x:#7b8190;--acc:#0b4f8a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+html,body{background:#ffffff}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip}
+h1,h2,h3,.items .nm,.mo .n,.month .ml,.tier .lv{font-family:Hahmlet,"Noto Serif KR",serif}
+button,input,select{font-family:inherit}
+a{color:var(--acc)}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px) 0}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0 0 10px;font-weight:700;text-wrap:balance}
+.lede{color:var(--soft);margin:0 0 22px;max-width:70ch}
+.lede b{color:var(--ink);font-weight:500}
+.year{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border-top:3px solid var(--ink);margin-bottom:8px;position:relative}
+.mo{padding:8px 4px 10px;border-right:1px solid var(--line);min-height:86px;position:relative}
+.mo:last-child{border-right:0}
+.mo .n{font-weight:700;font-size:15px}
+.mo .y{font-size:13px;color:var(--soft)}
+.mk{display:inline-block;margin-top:6px;font-size:13px;line-height:1.3;padding:2px 6px;border-radius:4px;background:var(--wash);white-space:nowrap}
+.mk.big{background:var(--ink);color:var(--bg);font-weight:700}
+.mk.mid{background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--ink);font-weight:500}
+.now{position:absolute;top:-3px;bottom:0;width:3px;background:var(--k)}
+.now span{position:absolute;top:-22px;left:-14px;font-size:13px;color:var(--k);font-weight:700;white-space:nowrap}
+.cap{font-size:13px;color:var(--soft);margin:0 0 18px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto;scrollbar-width:thin}
+.tabs a{flex:none;text-decoration:none;color:var(--soft);padding:10px 12px;border-radius:8px;font-weight:500;min-height:44px;display:flex;align-items:center}
+.tabs a[aria-current]{background:var(--ink);color:var(--bg)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:14px 0}
+.tools input,.tools select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.tools input{flex:1 1 260px}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip i{width:10px;height:10px;border-radius:2px;display:inline-block}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.count{color:var(--soft);font-size:14px;margin:0 0 12px}
+h2{font-size:24px;margin:28px 0 6px;letter-spacing:-.01em}
+.sub{color:var(--soft);margin:0 0 14px;max-width:75ch;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;margin-bottom:28px}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--x);border-radius:8px;padding:12px 14px 10px}
+.card.k{border-left-color:var(--k)}.card.m{border-left-color:var(--m)}.card.e{border-left-color:var(--e)}.card.s{border-left-color:var(--s)}.card.c{border-left-color:var(--c)}
+.card.sc{border-image:linear-gradient(var(--s),var(--c)) 0 0 0 1;border-left-width:6px}
+.kick{font-size:13px;color:var(--soft);margin:0 0 2px}
+.card h3{font-size:17px;line-height:1.35;margin:0 0 4px}
+.meta{font-size:14px;color:var(--soft);margin:0 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.tag{font-size:13px;padding:2px 8px;border-radius:4px;background:var(--wash);white-space:nowrap}
+.tag b{font-weight:500;color:var(--soft);margin-right:4px}
+.dots{letter-spacing:1px;color:var(--ink)}
+.card p.t{margin:0 0 6px;font-size:15px}
+.card p.t b{font-weight:500;color:var(--soft);font-size:13px;display:block}
+details{margin-top:4px;font-size:14px}
+summary{cursor:pointer;color:var(--acc);min-height:32px;display:flex;align-items:center}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 10px;margin:6px 0 4px}
+dt{color:var(--soft);font-size:13px}dd{margin:0}
+.shelf{columns:3 340px;column-gap:12px;margin-bottom:28px}
+.grp{display:inline-block;width:100%;break-inside:avoid;margin:0 0 12px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--x);border-radius:8px;padding:12px 14px 4px}
+.grp.k{border-left-color:var(--k)}.grp.m{border-left-color:var(--m)}.grp.e{border-left-color:var(--e)}.grp.s{border-left-color:var(--s)}.grp.c{border-left-color:var(--c)}
+.grp.sc{border-image:linear-gradient(var(--s),var(--c)) 0 0 0 1;border-left-width:6px}
+.grp>h3{font-size:19px;line-height:1.3;margin:0 0 2px}
+.grp>.meta{margin:0 0 6px}
+.items{list-style:none;margin:0;padding:0}
+.items li{border-top:1px solid var(--line);padding:9px 0 7px}
+.items .nm{font-weight:700;font-size:16px;line-height:1.4;margin:2px 0 4px}
+.badge{display:inline-block;font-size:12px;padding:1px 7px;border-radius:4px;border:1px solid var(--line);color:var(--soft);margin-right:6px;white-space:nowrap}
+.items p.t{margin:0 0 4px;font-size:15px}
+.items .tags{margin:0 0 4px}
+.tier{display:grid;grid-template-columns:112px minmax(0,1fr);gap:12px;border-top:1px solid var(--line);padding:12px 0}
+.tier .lv{font-weight:700;font-size:15px}
+.tier .lv small{display:block;color:var(--soft);font-weight:400;font-size:13px}
+.tier .grid{margin:0}
+.month{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;border-top:1px solid var(--line);padding:14px 0}
+.month .ml{font-size:22px;font-weight:700;line-height:1.1}
+.month .ml small{display:block;font-size:13px;color:var(--soft);font-weight:400;margin-top:4px}
+.line{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;font-size:15px;padding:2px 0}
+.line span:first-child{color:var(--soft);font-size:13px;padding-top:2px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-bottom:24px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--soft);font-size:13px;background:var(--wash)}
+.notes{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;font-size:15px;margin:0 0 20px;max-width:900px}
+.notes dt{font-weight:500;color:var(--ink);font-size:14px}
+.src{list-style:none;margin:0 0 28px;padding:0}
+.src li{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:90px minmax(0,1fr);gap:10px}
+.src .who{font-weight:500}
+.tone{font-size:12px;padding:1px 6px;border-radius:4px;margin-left:6px}
+.tone.p{background:color-mix(in srgb,var(--e) 18%,transparent)}.tone.n{background:color-mix(in srgb,var(--k) 18%,transparent)}.tone.z{background:var(--wash)}
+.empty{padding:28px 0;color:var(--soft)}
+footer{border-top:1px solid var(--line);margin-top:36px;padding:20px max(5vw,16px) 40px;color:var(--soft);font-size:14px}
+@media(max-width:600px){
+ .year{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .mo{min-height:74px;border-bottom:1px solid var(--line)}
+ .mo:nth-child(6){border-right:0}
+ .tier,.month{grid-template-columns:minmax(0,1fr);gap:6px}
+ .src li{grid-template-columns:minmax(0,1fr);gap:2px}
+ table{font-size:13px}th,td{padding:6px 4px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--soft);font-size:12px;flex:none;max-width:40%}.stack td:empty{display:none}
+}
+@media(prefers-reduced-motion:no-preference){.card{transition:border-color .15s}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>2028 수능 자료 아카이브</h1>
+<p class="lede" id="lede">교재·실모·강사·패스 정보를 1건 1행으로 모았습니다. 불러오는 중…</p>
+<div class="year" id="year" aria-label="2028학년도 수능까지의 시험 일정"></div>
+<p class="cap" id="cap">학평·모평·수능 일정은 공식 발표 기준이며, 2028학년도부터 하반기 모평은 8월입니다.</p>
+</div></header>
+<nav aria-label="섹션"><div class="tabs" id="tabs"></div></nav>
+<main class="band" style="padding-top:0"><div class="wrap">
+<div class="tools">
+<input id="q" type="search" placeholder="교재·강사·출판사 검색 (예: 이해원, 통합과학 N제)" aria-label="검색">
+<select id="stage" aria-label="커리 단계"></select>
+<div id="subj" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+</div>
+<p class="count" id="count"></p>
+<div id="view"></div>
+</div></main>
+<footer><div class="wrap" id="foot">자료는 공식 페이지·기사·커뮤니티 글을 바탕으로 정리했습니다. 가격·일정·개설 여부는 구매·신청 전에 공식 페이지에서 다시 확인하세요.</div></footer>
+<script>
+{
+const SUBJ = [['전체',''],['국어','k'],['수학','m'],['영어','e'],['통합사회','s'],['통합과학','c']];
+const STAGES = [['','모든 단계'],['①','① 개념·입문'],['②','② 기출·심화'],['③','③ N제·훈련'],['④','④ 실모'],['⑤','⑤ EBS 연계'],['⑥','⑥ 파이널']];
+const TABS = [['books','시중 교재'],['mocks','실모'],['ladder','난이도 사다리'],['teachers','강사'],['integ','통합사회·통합과학'],['sdij','시대인재 대치'],['pass','프리패스'],['timeline','월별 일정'],['guide','선택 가이드'],['about','2028 체제']];
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const has = v => v && v !== '—' && v !== '-';
+let D = null, subj = '', stage = '', q = '';
+try { subj = localStorage.getItem('arc-subj') || ''; } catch (e) {}
+
+const cls = s => s.includes('통사·통과') ? 'sc' : s.includes('국어') ? 'k' : s.includes('수학') ? 'm' : s.includes('영어') ? 'e' : s.includes('통합사회') ? 's' : s.includes('통합과학') ? 'c' : '';
+const obj = t => t.rows.map(r => Object.fromEntries(t.cols.map((c, i) => [c, r[i] || ''])));
+const match = (o, subjKey) => {
+  if (subj && subjKey && !String(o[subjKey] || '').includes(SUBJ.find(x => x[1] === subj)[0]) && !(String(o[subjKey]).includes('통사·통과') && (subj === 's' || subj === 'c'))) return false;
+  if (q) { const hay = Object.values(o).join(' ').toLowerCase(); if (!q.split(/\s+/).every(w => hay.includes(w))) return false; }
+  return true;
+};
+const dots = v => { const n = parseFloat(v); return isFinite(n) ? `<span class="dots" aria-label="${n}">${'●'.repeat(Math.round(n))}${'○'.repeat(5 - Math.round(n))}</span>` : esc(v); };
+
+function card(o, sp) {
+  const sub = sp.subj ? o[sp.subj] : '';
+  const kick = (sp.kicker || []).map(c => o[c]).filter(has).map(esc).join(' · ');
+  const meta = (sp.meta || []).map(c => o[c]).filter(has).map(esc).join(' · ');
+  const tags = (sp.chips || []).filter(c => has(o[c])).map(c => `<span class="tag"><b>${esc(sp.label?.[c] || c)}</b>${sp.dots?.includes(c) ? dots(o[c]) : esc(o[c])}</span>`).join('');
+  const text = (sp.text || []).filter(c => has(o[c])).map(c => `<p class="t"><b>${esc(sp.label?.[c] || c)}</b>${esc(o[c])}</p>`).join('');
+  const more = (sp.more || []).filter(c => has(o[c]));
+  const link = sp.link && /^https:\/\//.test(o[sp.link]) ? `<p class="t"><a href="${esc(o[sp.link])}" rel="noopener">원문 보기</a></p>` : '';
+  return `<article class="card ${sp.cls || cls(sub)}">${kick ? `<p class="kick">${kick}</p>` : ''}<h3>${esc(o[sp.title])}</h3>${meta ? `<p class="meta">${meta}</p>` : ''}${tags ? `<div class="tags">${tags}</div>` : ''}${text}${link}${more.length ? `<details><summary>자세히</summary><dl>${more.map(c => `<dt>${esc(c)}</dt><dd>${esc(o[c])}</dd>`).join('')}</dl></details>` : ''}</article>`;
+}
+function cards(list, sp) { return list.length ? `<div class="grid">${list.map(o => card(o, sp)).join('')}</div>` : '<p class="empty">조건에 맞는 항목이 없습니다.</p>'; }
+function table(t, opts = {}) {
+  const list = obj(t).filter(o => match(o, opts.subj));
+  if (!list.length) return '<p class="empty">조건에 맞는 항목이 없습니다.</p>';
+  return `<div class="scroll"><table class="stack"><thead><tr>${t.cols.map(c => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${list.map(o => `<tr>${t.cols.map(c => `<td data-l="${esc(c)}">${has(o[c]) ? esc(o[c]) : ''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+const notes = arr => `<dl class="notes">${arr.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>`;
+
+const SP = {
+  books: {subj:'과목', title:'교재 (개별)', kicker:['과목','커리 단계'], meta:['강사·제작','플랫폼·출판'], chips:['난이도(1~5)','대상 등급','강의'], dots:['난이도(1~5)'], label:{'난이도(1~5)':'난이도','장점 (커뮤니티 종합)':'장점','단점·주의':'주의'}, text:['장점 (커뮤니티 종합)','단점·주의'], more:['구성·분량 (확인된 것만)','2028 추천 시기','앞 → 뒤 연결','기존 과정 출시 시기','2028 발표·예정','2028 범위','확인']},
+  mocks: {subj:'과목', title:'시리즈', kicker:['과목'], meta:['제작·판매'], chips:['난이도(1~5)','2028 상태'], dots:['난이도(1~5)'], label:{'난이도(1~5)':'난이도','특징·커뮤니티 평':'평'}, text:['특징·커뮤니티 평'], more:['판매처']},
+  ladder: {subj:'과목', title:'교재', meta:['제작·출판'], chips:['추천 대상','글쓴이 직접 풀이'], label:{'글쓴이 직접 풀이':'글쓴이 풀이','글쓴이 평 요약':'평'}, text:['글쓴이 평 요약'], more:['2028 적용','출처']},
+  teachers: {subj:'과목', title:'강사', kicker:['과목'], meta:['플랫폼'], chips:['인지도','대상군','교재 퀄리티','수업 퀄리티'], label:{'교재 퀄리티':'교재','수업 퀄리티':'수업'}, text:['대표 커리·교재','커뮤니티 평 요약'], more:['현강']},
+  iteachers: {subj:'과목', title:'강사', kicker:['과목','구분'], meta:['플랫폼·학원'], chips:[], text:['2028 커리·교재 (발표명)','일정·가격 (확인된 것)'], label:{'2028 커리·교재 (발표명)':'2028 강좌·교재','일정·가격 (확인된 것)':'일정·가격'}, more:['배경 (기존 과목·이력)','현강 출강처','커뮤니티 평·메모','확인']},
+  imats: {subj:'과목', title:'이름', kicker:['과목','형태'], meta:['제작·출판'], chips:['출시·일정','가격'], label:{'출시·일정':'일정','구성·특징':'구성'}, text:['구성·특징'], more:['비고','확인']},
+  sdij: {cls:'m', title:'강사', kicker:['주력 (과거 기준)'], chips:['수집 건수','긍/중/부','체감 난이도','과제량'], label:{'수집 건수':'후기','긍/중/부':'긍·중·부','2028 대치 개설':'2028 개설','강점 (반복된 의견)':'강점','약점·호불호':'약점·호불호'}, text:['2028 대치 개설','추천 성적대','강점 (반복된 의견)','약점·호불호'], more:['대표 교재·콘텐츠','근거 시점']},
+  pass: {title:'상품', kicker:['플랫폼'], chips:['수강기간','확인'], text:['가격','환급 조건','선택 메모'], more:['혜택','통사·통과 강사','국·수·영 핵심 강사']}
+};
+
+
+const PUBS = ['시대인재북스','메가스터디','대성마이맥','시대인재','이투스','EBS','오르비','하이컨시북스'];
+const norm = v => {
+  const s = String(v || '').trim();
+  const m = s.match(/^([^()]+?)\s*\(([^)]*)\)\s*$/);
+  let r = m && PUBS.includes(m[1].trim()) ? m[2].split(/,\s*/)[0].trim() : s.replace(/\s*\([^)]*\)/g, '').trim();
+  r = r.replace(/\s*\+\s*연구진$/, '').replace(/\s*하프 모의고사$/, '').split(' / ')[0].trim();
+  return r === '확인 필요' ? '제작처 확인 필요' : r;
+};
+function groups(list, keyFn) {
+  const map = new Map();
+  list.forEach(o => { const k = keyFn(o); if (!map.has(k)) map.set(k, []); map.get(k).push(o); });
+  return [...map.entries()];
+}
+function item(o, sp) {
+  const badges = (sp.badge || []).filter(c => has(o[c])).map(c => `<span class="badge">${esc(o[c])}</span>`).join('');
+  const tags = (sp.chips || []).filter(c => has(o[c])).map(c => `<span class="tag"><b>${esc(sp.label?.[c] || c)}</b>${sp.dots?.includes(c) ? dots(o[c]) : esc(o[c])}</span>`).join('');
+  const text = (sp.text || []).filter(c => has(o[c])).map(c => `<p class="t">${esc(o[c])}</p>`).join('');
+  const more = (sp.more || []).filter(c => has(o[c]));
+  return `<li>${badges}<div class="nm">${esc(o[sp.title])}</div>${tags ? `<div class="tags">${tags}</div>` : ''}${text}${more.length ? `<details><summary>자세히</summary><dl>${more.map(c => `<dt>${esc(sp.label?.[c] || c)}</dt><dd>${esc(o[c])}</dd>`).join('')}</dl></details>` : ''}</li>`;
+}
+function shelf(list, g) {
+  if (!list.length) return '<p class="empty">조건에 맞는 항목이 없습니다.</p>';
+  return `<div class="shelf">${groups(list, g.key).map(([k, items]) => {
+    const subs = [...new Set(items.map(o => o[g.subj] || ''))];
+    const c = subs.length === 1 ? cls(subs[0]) : (subs.every(x => /통합|통사/.test(x)) ? 'sc' : '');
+    const meta = [subs.filter(has).join('·'), ...[...new Set(items.map(g.where).filter(has))].slice(0, 3)].filter(Boolean).join(' · ');
+    return `<section class="grp ${c}"><h3>${esc(g.head(items[0]))}</h3><p class="meta">${esc(meta)} · ${items.length}${g.unit}</p><ol class="items">${items.map(o => item(o, g.item)).join('')}</ol></section>`;
+  }).join('')}</div>`;
+}
+const G = {
+  books: {subj:'과목', unit:'권', key: o => o['과목'] + '|' + (has(norm(o['강사·제작'])) ? norm(o['강사·제작']) : o['시리즈']), head: o => has(norm(o['강사·제작'])) ? norm(o['강사·제작']) : o['시리즈'], where: o => o['플랫폼·출판'],
+    item: {title:'교재 (개별)', badge:['커리 단계'], chips:['난이도(1~5)','대상 등급','강의'], dots:['난이도(1~5)'], label:{'난이도(1~5)':'난이도','단점·주의':'주의','구성·분량 (확인된 것만)':'구성·분량'}, text:['장점 (커뮤니티 종합)'], more:['단점·주의','구성·분량 (확인된 것만)','2028 추천 시기','앞 → 뒤 연결','기존 과정 출시 시기','2028 발표·예정','2028 범위','확인']}},
+  mocks: {subj:'과목', unit:'종', key: o => norm(o['제작·판매']), head: o => norm(o['제작·판매']), where: o => o['판매처'],
+    item: {title:'시리즈', badge:['과목'], chips:['난이도(1~5)','2028 상태'], dots:['난이도(1~5)'], label:{'난이도(1~5)':'난이도'}, text:['특징·커뮤니티 평'], more:['제작·판매','판매처']}},
+  imats: {subj:'과목', unit:'건', key: o => norm(o['제작·출판']), head: o => norm(o['제작·출판']), where: () => '',
+    item: {title:'이름', badge:['과목','형태'], chips:['출시·일정','가격'], label:{'출시·일정':'일정'}, text:['구성·특징'], more:['제작·출판','비고','확인']}}
+};
+function renderBooks() {
+  const list = obj(D.books).filter(o => match(o, '과목') && (!stage || o['커리 단계'].startsWith(stage) || (stage !== '' && o['커리 단계'].startsWith('①~③') && '①②③'.includes(stage))));
+  return { n: list.length, html: `<p class="sub">시중에서 살 수 있는 개념서·기출·N제·실모·EBS를 강사(제작팀)별로 묶었습니다. 교재는 1권 1줄, 왼쪽 띠 색은 과목입니다.</p>${shelf(list, G.books)}` };
+}
+function renderLadder() {
+  const all = obj(D.ladder).filter(o => match(o, '과목'));
+  const groups = {};
+  all.forEach(o => { const g = `${o['과목']} ${o['분류']}`; (groups[g] = groups[g] || {}); (groups[g][o['티어 (1=쉬움)']] = groups[g][o['티어 (1=쉬움)']] || []).push(o); });
+  let html = '<p class="sub">오르비 수학 N제 6단계표와 영어 문제집·듣기·단어장 순서표를 옮겼습니다. 위가 쉬운 쪽입니다. 자기 등급보다 한 단계 아래에서 시작하라는 조언이 많습니다.</p>';
+  for (const [g, tiers] of Object.entries(groups)) {
+    html += `<h2>${esc(g)}</h2>`;
+    for (const [lv, items] of Object.entries(tiers)) {
+      const d = items[0]['난이도 환산 (1~5)'];
+      html += `<div class="tier"><div class="lv">${esc(lv)}<small>난이도 ${dots(d)}</small></div>${cards(items, SP.ladder)}</div>`;
+    }
+  }
+  return { n: all.length, html };
+}
+function renderTimeline() {
+  const t = D.timeline, list = obj(t).filter(o => !q || Object.values(o).join(' ').toLowerCase().includes(q));
+  const cols = t.cols.slice(2);
+  const pick = subj ? cols.filter(c => c === SUBJ.find(x => x[1] === subj)[0]) : cols;
+  return { n: list.length, html: '<p class="sub">달마다 나오는 강좌·교재·시험. "전년", "관행"은 작년 일정을 근거로 한 예상입니다.</p>' + list.map(o => `<div class="month"><div class="ml">${esc(o['월'].slice(5))}월<small>${esc(o['월'].slice(0, 4))}</small></div><div>${has(o['시험·공식 일정']) ? `<p style="margin:0 0 6px;font-weight:500">${esc(o['시험·공식 일정'])}</p>` : ''}${pick.filter(c => has(o[c])).map(c => `<div class="line"><span>${esc(c)}</span><span>${esc(o[c])}</span></div>`).join('')}</div></div>`).join('') };
+}
+function renderGuide() {
+  const list = obj(D.guide).filter(o => match(o, '과목'));
+  return { n: list.length, html: '<p class="sub">커뮤니티에서 반복되는 추천 순서를 성적대별로 묶었습니다. 정답이 아니라 출발점입니다.</p>' + (list.length ? `<div class="grid">${list.map(o => `<article class="card ${cls(o['과목'])}"><p class="kick">${esc(o['과목'])}</p><h3>${esc(o['상황·등급'])}</h3><p class="t">${esc(o['추천 루트'])}</p>${has(o['메모']) ? `<p class="t"><b>메모</b>${esc(o['메모'])}</p>` : ''}</article>`).join('')}</div>` : '<p class="empty">조건에 맞는 항목이 없습니다.</p>') };
+}
+function renderInteg() {
+  const a = obj(D.ianalysis).filter(o => match(o)), t = obj(D.iteachers).filter(o => match(o, '과목')), m = obj(D.imats).filter(o => match(o, '과목'));
+  return { n: a.length + t.length + m.length, html:
+    `<p class="sub">2028학년도에 처음 시행되는 과목이라 기출이 없습니다. 평판은 강사의 기존 과목 기준이고, 실제 난도는 2027년 6월 모평에서 처음 확인됩니다.</p>
+     <h2>전망과 전략</h2>${a.length ? `<dl class="notes">${a.map(o => `<dt>${esc(o['주제'])}</dt><dd>${esc(o['분석 내용'])} <span style="color:var(--soft);font-size:13px">(${esc(o['근거'])})</span></dd>`).join('')}</dl>` : '<p class="empty">없음</p>'}
+     <h2>강사 전수 (${t.length})</h2>${cards(t, SP.iteachers)}
+     <h2>교재·실모 (${m.length})</h2>${shelf(m, G.imats)}` };
+}
+function renderTeachers() {
+  const t = obj(D.teachers).filter(o => match(o, '과목'));
+  const ro = D.roster ? obj(D.roster).filter(o => match(o, '과목')) : [];
+  return { n: t.length + ro.length, html:
+    `<p class="sub">국어·수학·영어 주요 인강·현강 강사. ★은 커뮤니티 평을 종합한 주관적 표시이고 —는 아직 평가하지 않은 강사입니다. 통합사회·통합과학 강사는 "통합사회·통합과학" 탭에 있습니다.</p>${cards(t, SP.teachers)}
+     <h2>강사 전수 명단 (${ro.length})</h2><p class="sub">메가스터디·대성마이맥·이투스·EBSi·시대인재(단과·N재종·on)·강남대성·두각·미래탐구·강남인강·오르비클래스의 강사 틀을 나무위키에서 전부 대조해 과목×강사 1행으로 모았습니다. 같은 과목·같은 이름은 한 행으로 합쳤습니다(동명이인일 수 있음). 사탐·과탐(2027 체제)은 2028 통합사회·통합과학 담당 여부가 아직 확인되지 않은 강사입니다.</p>${table(D.roster || {cols: [], rows: []}, {subj: '과목'})}` };
+}
+function renderSdij() {
+  const s = obj(D.sdij).filter(o => match(o));
+  const src = obj(D.sources).filter(o => match(o));
+  const tone = v => `<span class="tone ${v === '긍정' ? 'p' : v === '부정' ? 'n' : 'z'}">${esc(v)}</span>`;
+  return { n: s.length + src.length, html:
+    `${notes(D.sdij.notes)}<h2>수학 강사 (${s.length})</h2>${cards(s, SP.sdij)}
+     <h2>2028 대치 고3 시간표</h2>${notes(D.sdijtimenotes)}${table(D.sdijtime, {subj:'과목'})}
+     <h2>2028 LIVE 시간표</h2>${notes(D.sdijlivenotes || [])}${table(D.sdijlive || {cols: [], rows: []}, {subj:'과목'})}
+     <h2>반 유형별 시대 콘텐츠</h2>${table(D.sdijcontent, {subj:'과목'})}
+     <h2>후기 출처 (${src.length})</h2><p class="sub">한 글이 여러 강사를 다루면 강사별로 따로 셌습니다. 강사 이름으로 검색하면 그 강사 글만 남습니다.</p>
+     <ul class="src">${src.map(o => `<li><div><div class="who">${esc(o['강사'])}</div><div style="font-size:13px;color:var(--soft)">${esc(o['시점'])}</div></div><div><div>${/^https:\/\//.test(o['URL']) ? `<a href="${esc(o['URL'])}" rel="noopener">${esc(o['글 제목'])}</a>` : esc(o['글 제목'])} <span style="font-size:13px;color:var(--soft)">${esc(o['사이트'])}</span>${tone(o['톤'])}</div><div style="font-size:15px">${esc(o['요지'])}</div></div></li>`).join('')}</ul>` };
+}
+function render() {
+  if (!D) return;
+  const id = TABS.some(t => t[0] === location.hash.slice(1)) ? location.hash.slice(1) : 'books';
+  $('tabs').querySelectorAll('a').forEach(a => a.toggleAttribute('aria-current', a.dataset.id === id));
+  $('stage').hidden = id !== 'books';
+  $('subj').style.display = ['sdij','pass','about'].includes(id) ? 'none' : 'flex';
+  let r;
+  if (id === 'books') r = renderBooks();
+  else if (id === 'ladder') r = renderLadder();
+  else if (id === 'timeline') r = renderTimeline();
+  else if (id === 'guide') r = renderGuide();
+  else if (id === 'integ') r = renderInteg();
+  else if (id === 'sdij') r = renderSdij();
+  else if (id === 'teachers') r = renderTeachers();
+  else if (id === 'about') r = { n: D.about.rows.length, html: notes(D.about.rows) };
+  else { const list = obj(D[id]).filter(o => match(o, SP[id].subj)); r = { n: list.length, html: (id === 'mocks' ? '<p class="sub">시중·현강 실전 모의고사 시리즈를 제작처별로 묶었습니다. 2028 상태는 범위가 바뀌는지 여부입니다.</p>' : id === 'teachers' ? '<p class="sub">국어·수학·영어 인강·현강 강사. ★은 커뮤니티 평을 종합한 주관적 표시입니다. 통합사회·통합과학 강사는 "통합사회·통합과학" 탭에 있습니다.</p>' : '<p class="sub">예비고3 기준 패스 상품. 가격은 페이지마다 다를 수 있어 결제 전에 꼭 다시 확인하세요.</p>') + (id === 'mocks' ? shelf(list, G.mocks) : cards(list, SP[id])) }; }
+  $('view').innerHTML = r.html;
+  $('count').textContent = `${TABS.find(t => t[0] === id)[1]} · ${r.n}건${q || subj || stage ? ' (필터 적용)' : ''}`;
+}
+function year() {
+  const t = obj(D.timeline), now = new Date();
+  const ms = t.filter(o => o['월'] >= '2026-12');
+  $('year').innerHTML = ms.map(o => {
+    const s = o['시험·공식 일정'];
+    const mk = /수능 \d/.test(s) ? '<span class="mk big">수능 11/18</span>' : /모평/.test(s) ? `<span class="mk mid">${/8월/.test(s) ? '8월 모평' : '6월 모평'}</span>` : /학평/.test(s) ? '<span class="mk">학평</span>' : '';
+    return `<div class="mo"><div class="n">${+o['월'].slice(5)}월</div><div class="y">${o['월'].slice(0, 4)}</div>${mk}</div>`;
+  }).join('');
+  const start = new Date(2026, 11, 1), end = new Date(2027, 11, 1);
+  if (now >= start && now < end && innerWidth > 600) {
+    const p = (now - start) / (end - start) * 100;
+    $('year').insertAdjacentHTML('beforeend', `<div class="now" style="left:${p.toFixed(2)}%"><span>오늘</span></div>`);
+  }
+}
+function boot(d) {
+  D = d.sections;
+  const nb = D.books.rows.length, nm = D.mocks.rows.length, nt = D.roster ? new Set(D.roster.rows.map(r => r[1])).size : D.teachers.rows.length + D.iteachers.rows.filter(r => !String(r[3]).includes('반 구성')).length, ns = D.sources.rows.length;
+  $('lede').innerHTML = `교재 <b>${nb}</b>권, 실모 <b>${nm}</b>종, 강사 <b>${nt}</b>명, 후기 출처 <b>${ns}</b>건을 1건 1행으로 모았습니다. 기준일 <b>${esc(d.updated)}</b>, 매주 일요일 갱신.`;
+  $('tabs').innerHTML = TABS.map(([id, l]) => `<a href="#${id}" data-id="${id}">${esc(l)}</a>`).join('');
+  $('subj').innerHTML = SUBJ.map(([l, k]) => `<button class="chip" type="button" data-k="${k}" aria-pressed="${k === subj}">${k ? `<i style="background:var(--${k})"></i>` : ''}${esc(l)}</button>`).join('');
+  $('stage').innerHTML = STAGES.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('');
+  year(); render();
+}
+$('q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); render(); });
+$('stage').addEventListener('change', e => { stage = e.target.value; render(); });
+$('subj').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  subj = b.dataset.k;
+  try { localStorage.setItem('arc-subj', subj); } catch (err) {}
+  $('subj').querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.k === subj));
+  render();
+});
+addEventListener('hashchange', () => { render(); scrollTo({top: Math.min(scrollY, $('tabs').getBoundingClientRect().top + scrollY)}); });
+fetch('data.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(boot).catch(() => { $('lede').textContent = '자료를 불러오지 못했습니다. 새로고침해 주세요.'; });
+}
+</script>
+</body>
+</html>
